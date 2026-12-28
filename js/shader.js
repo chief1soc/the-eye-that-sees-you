@@ -78,6 +78,8 @@ void main(){
  eye+=.38*smoothstep(.034,.010,length(z-vec2(-.1,-.12)));
  eye*=.45+.55*smoothstep(.0,.14,lid-abs(p.y));
  float ed=smoothstep(.05,.0,abs(lid-abs(p.y)))*step(abs(x),1.03)*E;
+ // As the lids close, the line between them thins out to a point at both ends.
+ ed*=mix(1.,smoothstep(1.03,.45,abs(x)),smoothstep(.75,.2,B));
  col*=1.-.45*E*smoothstep(1.2,.2,length(p*vec2(1.,1.5)));
  col=mix(col,vec3(.03),ed*.9);
  col=mix(col,eye,in_*(1.-ed*.5));

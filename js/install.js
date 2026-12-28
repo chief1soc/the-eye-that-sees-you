@@ -7,13 +7,16 @@ let install = null;
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
-if (isApp) {
+function nowAnApp() {
   document.getElementById('get').hidden = true;
   // Open tall and skinny the first time, so it can sit beside whatever you're doing.
   try {
     if (!localStorage.getItem('sized')) { resizeTo(460, 800); localStorage.setItem('sized', '1'); }
   } catch { /* some browsers don't allow it, and that's fine */ }
 }
+if (isApp) nowAnApp();
+// Right after installing, the page moves into its own window without reloading.
+matchMedia('(display-mode: standalone)').addEventListener('change', (event) => { if (event.matches) nowAnApp(); });
 
 addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); install = event; });
 addEventListener('appinstalled', () => { install = null; how.textContent = 'You’ve got it! Look for “The Eye” with your apps.'; });

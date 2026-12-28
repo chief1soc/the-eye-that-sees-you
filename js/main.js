@@ -1,4 +1,4 @@
-import { FRAGMENT, VERTEX } from './shader.js';
+import { FRAGMENT, VERTEX } from './shader.js?v=2';
 import { Tracker } from './tracker.js';
 
 const $ = (id) => document.getElementById(id);
