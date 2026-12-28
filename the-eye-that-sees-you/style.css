@@ -1,0 +1,14 @@
+@font-face{font-family:"IM Fell English";src:url(fonts/im-fell-english.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#2a1026;--ink:#fbeedd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "IM Fell English",Georgia,serif;overflow-x:clip}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px 16px}
+h1{font-size:34px;line-height:1.05;margin:0;font-weight:400;text-align:center}
+canvas{width:min(92vw,calc(100vh - 190px),760px);min-width:min(92vw,300px);aspect-ratio:1;touch-action:none;cursor:grab;border-radius:50%}
+canvas:active{cursor:grabbing}
+.r{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;color:var(--ink);background:#4d2145;border:1px solid #8a4d7c;border-radius:24px;min-height:44px;padding:6px 20px;cursor:pointer}
+button[aria-pressed=true]{background:#fbeedd;color:#2a1026}
+button:focus-visible,canvas:focus-visible{outline:3px solid #ffb35c;outline-offset:3px}
+#m{margin:0;text-align:center;max-width:44ch}
+#v[aria-pressed=true]{background:#c8372d;color:#fff}
