@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Eye That Sees You</title>
 <meta name="description" content="A map folded into a kaleidoscope, with a giant eye in it that turns to follow you. By Ethos Creative Works.">
+<meta name="theme-color" content="#2a1026">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-full-512.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,7 +22,12 @@
     <button id="p" aria-pressed="true">Stop turning</button>
     <button id="v" aria-pressed="false">Let it see me</button>
   </div>
+  <div id="get">
+    <button id="d">Download here</button>
+    <p id="how" aria-live="polite">You only need the internet to download it. After that it runs offline. All it uses is your webcam, and only if you turn it on.</p>
+  </div>
 </main>
 <script type="module" src="js/main.js"></script>
+<script type="module" src="js/install.js"></script>
 </body>
 </html>
